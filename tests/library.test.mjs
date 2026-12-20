@@ -1,10 +1,19 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import { exercises } from "../exercises.js";
 import { labels } from "../ui.js";
 
 const at = path => new URL("../" + path, import.meta.url);
+
+test("The homepage requests a fresh stylesheet whenever its contents change", () => {
+  const css = readFileSync(at("style.css"), "utf8").replaceAll("\r\n", "\n");
+  const version = createHash("sha256").update(css).digest("hex").slice(0, 12);
+  const href = `style.css?v=${version}`;
+  assert(readFileSync(at("index.html"), "utf8").includes(`href="${href}"`),
+    `Update the stylesheet link in index.html to ${href}`);
+});
 
 test("The library references real, case-sensitive assets and translated filters", () => {
   const videos = readdirSync(at("videos/"));

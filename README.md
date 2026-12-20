@@ -40,6 +40,8 @@ node tests/library.test.mjs
 git diff --check
 ```
 
+When changing `style.css`, update its version in `index.html` so returning visitors get the new styles. The test prints the exact link to use if the current one is stale.
+
 Before publishing, try both languages and themes at desktop and phone widths. Verify a tap starts playback, the close button stops it, and the map, filters and bookmarks still work. Check [a legacy link](https://ramno07.github.io/FLEX-GYM/body-parts/chest.html#upper) and [a direct link](https://ramno07.github.io/FLEX-GYM/#legs/quads).
 
 GitHub Pages publishes from the root of `main`. Push a reviewed change to that branch or merge a pull request into it. GitHub builds the site automatically. Check the [Pages deployment](https://github.com/Ramno07/FLEX-GYM/actions) and open the live link above. To undo a release, revert the relevant commit and push the revert. Keep deployed asset paths relative so they resolve under `/FLEX-GYM/`.
