@@ -1,0 +1,8 @@
+# Publish the small playback copies. Keep camera originals in Git.
+exclude:
+  - "videos/*.MOV"
+  - videos/videos
+  - images/video-previews
+  - README.md
+  - tests
+  - graphify-out
